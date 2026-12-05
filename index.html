@@ -179,6 +179,68 @@ details .body p{margin:0 0 10px}
 .flow .card{padding:22px}
 .flow .n{font:700 13px var(--mono);color:var(--teal);margin-bottom:8px;display:block}
 
+
+/* ---------- visual steps (phone mockups) ---------- */
+.vs-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 14px}
+.vs-nav{display:flex;gap:8px}
+.vs-nav button{width:44px;height:44px;border-radius:16px;border:1px solid var(--outline2);background:var(--surface2);color:var(--text);cursor:pointer;display:grid;place-items:center;transition:border-radius .4s var(--ease),background .25s,transform .3s var(--ease)}
+.vs-nav button:hover{border-radius:22px;background:var(--surface3)}.vs-nav button:active{transform:scale(.9)}
+.vs-nav svg{width:20px;height:20px}
+.vs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--outline2) transparent}
+.vs-card{flex:0 0 280px;scroll-snap-align:start;background:var(--surface);border:1px solid var(--outline);border-radius:var(--r-l);padding:18px;display:flex;flex-direction:column;gap:14px;transition:border-radius .5s var(--ease),border-color .3s}
+.vs-card:hover{border-radius:var(--r-m);border-color:var(--outline2)}
+.vs-cap{display:flex;gap:12px;align-items:flex-start}
+.vs-n{flex-shrink:0;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font:700 14px var(--mono);background:var(--teal);color:#001a15}
+.vs-cap p{margin:0;font-size:14.5px;color:var(--text);line-height:1.5}
+.vs-dots{display:flex;gap:6px;justify-content:center;margin-top:2px}
+.vs-dots i{width:8px;height:8px;border-radius:99px;background:var(--outline2);transition:all .35s var(--ease)}
+.vs-dots i.on{width:22px;background:var(--teal)}
+
+.ph{position:relative;width:100%;aspect-ratio:9/15.5;background:#f6f7f9;border-radius:30px;border:7px solid #05070a;box-shadow:0 0 0 1px var(--outline2),0 20px 40px -20px rgba(0,0,0,.8);overflow:hidden;font-family:Roboto,var(--sans);color:#1f2328}
+.ph::before{content:"";position:absolute;top:6px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#05070a;z-index:5}
+.ph .sb{height:22px;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-size:9px;color:#444;font-weight:600}
+.ph .ab{margin:2px 8px 0;height:30px;border-radius:99px;background:#e8eaed;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:10px;color:#3c4043}
+.ph .ab .u{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .ab .k{font-weight:700;letter-spacing:1px}
+.ph .site{padding:10px 10px 0}
+.ph .blk{height:9px;border-radius:5px;background:#dfe2e6;margin:7px 0}
+.ph .blk.s{width:60%}.ph .blk.m{width:80%}
+.ph .hero-b{height:70px;border-radius:12px;background:linear-gradient(135deg,#c7d2fe,#a7f3d0);margin:6px 0 10px}
+.ph .menu{position:absolute;top:24px;right:6px;width:62%;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:6px 0;font-size:10px;z-index:3}
+.ph .menu .ic{display:flex;justify-content:space-around;padding:4px 6px 8px;border-bottom:1px solid #eee;font-size:13px;color:#5f6368}
+.ph .menu .it{padding:7px 12px;color:#3c4043}
+.ph .hot{position:relative;border-radius:8px;outline:2.5px solid var(--teal);outline-offset:1px;background:rgba(0,211,169,.18)}
+.ph .tap{position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(0,211,169,.35);border:2px solid var(--teal);z-index:6;pointer-events:none;animation:tap 1.6s infinite}
+@keyframes tap{0%{transform:scale(.6);opacity:1}70%{transform:scale(1.4);opacity:0}100%{opacity:0}}
+.ph .form{padding:12px 12px}
+.ph .form h5{margin:0 0 10px;font-size:12px;font-weight:600}
+.ph .fl{font-size:8.5px;color:#5f6368;margin:8px 0 3px}
+.ph .fi{border:1.5px solid #c4c7c5;border-radius:6px;padding:6px 7px;font-size:9.5px;color:#1f2328;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .fi.hot{border-color:transparent}
+.ph .fi.code{font-family:var(--mono);font-size:8px}
+.ph .bkm{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:10px;border-bottom:1px solid #eee}
+.ph .bkm .f{width:16px;height:16px;border-radius:4px;background:#dfe2e6}
+.ph .sug{background:#fff;margin:4px 8px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);overflow:hidden}
+.ph .sug div{display:flex;gap:8px;align-items:center;padding:9px 10px;font-size:10px;border-bottom:1px solid #f0f0f0}
+.ph .sug .x{color:#9aa0a6;text-decoration:line-through}
+.ph .gear{position:absolute;right:12px;bottom:14px;width:34px;height:34px;border-radius:50%;background:#2b2f36;color:#fff;display:grid;place-items:center;font-size:17px;box-shadow:0 4px 12px rgba(0,0,0,.35);z-index:4}
+.ph .dt{position:absolute;left:0;right:0;bottom:0;height:62%;background:#fff;border-top:1px solid #dadce0;z-index:4;font-size:9.5px;display:flex;flex-direction:column}
+.ph .dt .tabsx{display:flex;gap:2px;background:#f1f3f4;padding:4px;overflow:hidden;white-space:nowrap}
+.ph .dt .tabsx span{padding:4px 7px;border-radius:5px;color:#5f6368}
+.ph .dt .tool{display:flex;gap:6px;align-items:center;padding:5px 7px;border-bottom:1px solid #eee;color:#5f6368}
+.ph .dt .tool .chipx{padding:2px 7px;border-radius:99px;background:#eef0f2}
+.ph .dt .row{display:flex;justify-content:space-between;padding:5px 8px;border-bottom:1px solid #f2f2f2;font-family:var(--mono);font-size:8px;color:#3c4043}
+.ph .dt .row b{color:#188038;font-weight:600}
+.ph .dt .row.new{animation:rowin 2.4s infinite}
+@keyframes rowin{0%,20%{opacity:0;transform:translateX(-8px)}35%,100%{opacity:1;transform:none}}
+.ph .file{position:absolute;left:10px;right:10px;bottom:12px;background:#202124;color:#fff;border-radius:10px;padding:8px 10px;font-size:9.5px;display:flex;gap:8px;align-items:center;z-index:7}
+.ph .file b{color:var(--teal)}
+.ph .rae{padding:10px}
+.ph .rae .tb2{display:flex;gap:4px;margin-bottom:8px}
+.ph .rae .tb2 span{flex:1;text-align:center;padding:5px 0;border-radius:99px;background:#e8eaed;font-size:9px}
+.ph .rae .drop{border:2px dashed #b9c0c8;border-radius:12px;height:80px;display:grid;place-items:center;font-size:9.5px;color:#5f6368;margin-bottom:8px}
+.ph .rae .go{background:#00a884;color:#fff;border-radius:99px;text-align:center;padding:8px;font-size:10px;font-weight:600}
+
 /* footer */
 footer{border-top:1px solid var(--outline);margin-top:40px;padding:36px 0 60px;color:var(--dim);font-size:14px}
 footer .row{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
@@ -289,6 +351,36 @@ footer .row{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;a
   <!-- Android eruda -->
   <div class="panel on" id="cap-android">
     <div id="android" class="note ok"><svg><use href="#i-check"/></svg><p><span lang="es"><strong>La vía recomendada en Android:</strong> sin PC, sin cables y sin instalar nada. Como navega tu propio Chrome, las peticiones salen con tus cookies, tu sesión y tu IP, justo lo que la web espera ver.</span><span lang="en"><strong>The recommended path on Android:</strong> no PC, no cables, nothing to install. Since your own Chrome is browsing, requests go out with your cookies, session and IP, exactly what the site expects.</span></p></div>
+    <div class="vs-head">
+      <h3 style="margin:0"><span lang="es">Paso a paso visual</span><span lang="en">Visual walkthrough</span></h3>
+      <div class="vs-nav"><button data-vs="-1" aria-label="Anterior / Previous"><svg style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></button><button data-vs="1" aria-label="Siguiente / Next"><svg><use href="#i-arrow"/></svg></button></div>
+    </div>
+    <div class="vs" id="vs">
+      <div class="vs-card"><div class="vs-cap"><span class="vs-n">1</span><p><span lang="es">Copia el código del marcador con el botón de copiar.</span><span lang="en">Copy the bookmark code with the copy button.</span></p></div>
+        <div class="ph" aria-hidden="true"><div class="sb"><span>9:41</span><span>▴ ◢ ▮</span></div><div class="ab"><span>🔒</span><span class="u">lenoxlkz.github.io/Guide-RAE</span><span>⋮</span></div><div class="site"><div class="blk s"></div><div style="background:#0e1116;border-radius:10px;padding:10px;margin:8px 0;position:relative"><div style="font:8px/1.5 var(--mono);color:#c9d4e3;word-break:break-all;padding-right:26px">javascript:(function(){var s=document.createElement('script');…})();</div><div class="hot" style="position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:7px;background:#242d3b;display:grid;place-items:center;color:#fff;font-size:10px">⧉</div></div><div class="blk"></div><div class="blk m"></div></div><div class="tap" style="top:88px;right:16px"></div></div></div>
+      <div class="vs-card"><div class="vs-cap"><span class="vs-n">2</span><p><span lang="es">En Chrome abre cualquier página, toca <strong>⋮</strong> y luego la <strong>estrella ☆</strong> para guardarla en favoritos.</span><span lang="en">In Chrome open any page, tap <strong>⋮</strong> then the <strong>star ☆</strong> to bookmark it.</span></p></div>
+        <div class="ph" aria-hidden="true"><div class="sb"><span>9:41</span><span>▴ ◢ ▮</span></div><div class="ab"><span>🔒</span><span class="u">wikipedia.org</span><span class="hot" style="padding:0 4px">⋮</span></div><div class="site"><div class="hero-b"></div><div class="blk m"></div><div class="blk"></div><div class="blk s"></div><div class="blk m"></div><div class="blk"></div><div class="blk s"></div></div><div class="menu"><div class="ic"><span>→</span><span class="hot" style="padding:0 5px">☆</span><span>⬇</span><span>ⓘ</span><span>↻</span></div><div class="it">Nueva pestaña</div><div class="it">Historial</div><div class="it">Favoritos</div><div class="it">Descargas</div></div><div class="tap" style="top:30px;right:68px"></div></div></div>
+      <div class="vs-card"><div class="vs-cap"><span class="vs-n">3</span><p><span lang="es">Abre <strong>⋮ → Favoritos</strong>, mantén pulsado el que guardaste y toca <strong>Editar</strong>.</span><span lang="en">Open <strong>⋮ → Bookmarks</strong>, long-press the one you saved and tap <strong>Edit</strong>.</span></p></div>
+        <div class="ph" aria-hidden="true"><div class="sb"><span>9:41</span><span>▴ ◢ ▮</span></div><div class="form" style="padding-bottom:4px"><h5>← Favoritos</h5></div><div class="bkm"><span class="f"></span>Mobile bookmarks</div><div class="bkm hot"><span class="f"></span>Wikipedia<span style="margin-left:auto">⋮</span></div><div class="bkm"><span class="f"></span>YouTube</div><div class="menu" style="top:118px;right:14px;width:45%"><div class="it hot">Editar</div><div class="it">Mover a…</div><div class="it">Eliminar</div></div><div class="tap" style="top:122px;right:60px"></div></div></div>
+      <div class="vs-card"><div class="vs-cap"><span class="vs-n">4</span><p><span lang="es">Nombre: <code>eruda</code>. En URL borra todo, pega el código y guarda.</span><span lang="en">Name: <code>eruda</code>. In URL clear everything, paste the code and save.</span></p></div>
+        <div class="ph" aria-hidden="true"><div class="sb"><span>9:41</span><span>▴ ◢ ▮</span></div><div class="form"><h5>← Editar favorito</h5><div class="fl">Nombre</div><div class="fi hot">eruda</div><div class="fl">URL</div><div class="fi code hot">javascript:(function(){var s=document…</div><div class="fl">Carpeta</div><div class="fi">Mobile bookmarks</div></div><div class="tap" style="top:122px;left:40%"></div></div></div>
+      <div class="vs-card"><div class="vs-cap"><span class="vs-n">5</span><p><span lang="es">Entra al sitio que quieres capturar.</span><span lang="en">Open the site you want to capture.</span></p></div>
+        <div class="ph" aria-hidden="true"><div class="sb"><span>9:41</span><span>▴ ◢ ▮</span></div><div class="ab"><span>🔒</span><span class="u">sitio-de-manga.com</span><span>⋮</span></div><div class="site"><div class="hero-b"></div><div class="blk m"></div><div class="blk"></div><div class="blk s"></div><div class="blk m"></div><div class="blk"></div><div class="blk s"></div></div></div></div>
+      <div class="vs-card"><div class="vs-cap"><span class="vs-n">6</span><p><span lang="es">Escribe <code>eruda</code> en la barra y toca la sugerencia con <strong>☆ estrella</strong>, no la de Google.</span><span lang="en">Type <code>eruda</code> in the bar and tap the <strong>☆ star</strong> suggestion, not the Google one.</span></p></div>
+        <div class="ph" aria-hidden="true"><div class="sb"><span>9:41</span><span>▴ ◢ ▮</span></div><div class="ab"><span class="u k">eruda|</span><span>✕</span></div><div class="sug"><div class="hot">☆ <span><b>eruda</b><br><span style="color:#5f6368;font-size:8.5px">javascript:(function(){…</span></span></div><div class="x">🔍 eruda — Buscar en Google</div><div class="x">🔍 eruda devtools</div></div><div class="tap" style="top:62px;left:22px"></div></div></div>
+      <div class="vs-card"><div class="vs-cap"><span class="vs-n">7</span><p><span lang="es">Toca la <strong>rueda de configuración ⚙</strong> que aparece abajo a la derecha.</span><span lang="en">Tap the <strong>settings gear ⚙</strong> that appears at the bottom right.</span></p></div>
+        <div class="ph" aria-hidden="true"><div class="sb"><span>9:41</span><span>▴ ◢ ▮</span></div><div class="ab"><span>🔒</span><span class="u">sitio-de-manga.com</span><span>⋮</span></div><div class="site"><div class="hero-b"></div><div class="blk m"></div><div class="blk"></div><div class="blk s"></div><div class="blk m"></div><div class="blk"></div><div class="blk s"></div></div><div class="gear hot">⚙</div><div class="tap" style="right:16px;bottom:18px"></div></div></div>
+      <div class="vs-card"><div class="vs-cap"><span class="vs-n">8</span><p><span lang="es">Se abre el panel. Toca la pestaña <strong>Network</strong>.</span><span lang="en">The panel opens. Tap the <strong>Network</strong> tab.</span></p></div>
+        <div class="ph" aria-hidden="true"><div class="sb"><span>9:41</span><span>▴ ◢ ▮</span></div><div class="ab"><span>🔒</span><span class="u">sitio-de-manga.com</span></div><div class="site"><div class="hero-b"></div><div class="blk m"></div><div class="blk"></div><div class="blk s"></div><div class="blk m"></div><div class="blk"></div><div class="blk s"></div></div><div class="dt"><div class="tabsx"><span>Console</span><span>Elements</span><span class="hot" style="color:#1f2328;font-weight:600">Network</span><span>Resources</span></div><div class="tool"><span>⊘</span><span>Filtro</span></div><div style="flex:1;display:grid;place-items:center;color:#9aa0a6">…</div></div><div class="tap" style="bottom:57%;left:52%"></div></div></div>
+      <div class="vs-card"><div class="vs-cap"><span class="vs-n">9</span><p><span lang="es">Navega: abre un manga, un capítulo, busca… Verás las peticiones aparecer.</span><span lang="en">Browse: open a series, a chapter, search… Requests will show up.</span></p></div>
+        <div class="ph" aria-hidden="true"><div class="sb"><span>9:41</span><span>▴ ◢ ▮</span></div><div class="ab"><span>🔒</span><span class="u">sitio-de-manga.com/serie/123</span></div><div class="site"><div class="hero-b"></div><div class="blk m"></div><div class="blk"></div><div class="blk s"></div><div class="blk m"></div><div class="blk"></div><div class="blk s"></div></div><div class="dt"><div class="tabsx"><span>Console</span><span>Elements</span><span style="color:#1f2328;font-weight:600;background:#fff">Network</span></div><div class="row"><span>GET /api/series/123</span><b>200</b></div><div class="row"><span>GET /api/chapters?s=123</span><b>200</b></div><div class="row new"><span>GET /api/search?q=solo</span><b>200</b></div><div class="row new" style="animation-delay:.6s"><span>GET /img/cover.webp</span><b>200</b></div></div></div></div>
+      <div class="vs-card"><div class="vs-cap"><span class="vs-n">10</span><p><span lang="es">Toca el filtro <strong>Fetch/XHR</strong> y luego el <strong>botón de descarga ⬇</strong> para exportar el HAR.</span><span lang="en">Tap the <strong>Fetch/XHR</strong> filter, then the <strong>download ⬇</strong> button to export the HAR.</span></p></div>
+        <div class="ph" aria-hidden="true"><div class="sb"><span>9:41</span><span>▴ ◢ ▮</span></div><div class="ab"><span>🔒</span><span class="u">sitio-de-manga.com/serie/123</span></div><div class="site"><div class="hero-b"></div><div class="blk m"></div><div class="blk"></div><div class="blk s"></div><div class="blk m"></div><div class="blk"></div><div class="blk s"></div></div><div class="dt"><div class="tabsx"><span>Console</span><span style="color:#1f2328;font-weight:600;background:#fff">Network</span></div><div class="tool"><span class="chipx hot">Fetch/XHR</span><span style="margin-left:auto" class="hot">&nbsp;⬇&nbsp;</span></div><div class="row"><span>GET /api/series/123</span><b>200</b></div><div class="row"><span>GET /api/chapters?s=123</span><b>200</b></div><div class="row"><span>GET /api/search?q=solo</span><b>200</b></div></div><div class="file">⬇ <span><b>sitio.har</b> descargado</span></div></div></div>
+      <div class="vs-card"><div class="vs-cap"><span class="vs-n">11</span><p><span lang="es">Abre rae-web, pestaña <strong>HAR</strong>, elige el archivo y pulsa <strong>Cargar HAR</strong>.</span><span lang="en">Open rae-web, <strong>HAR</strong> tab, pick the file and press <strong>Load HAR</strong>.</span></p></div>
+        <div class="ph" aria-hidden="true"><div class="sb"><span>9:41</span><span>▴ ◢ ▮</span></div><div class="ab"><span>🔒</span><span class="u">lenoxlkz.github.io/rae-web</span></div><div class="rae"><div class="tb2"><span>cURL</span><span class="hot">HAR</span><span>Capturar</span></div><div class="drop">📄 sitio.har</div><div class="go hot">Cargar HAR</div></div><div class="tap" style="top:184px;left:45%"></div></div></div>
+    </div>
+    <div class="vs-dots" id="vs-dots"></div>
+    <h3 style="margin:30px 0 14px"><span lang="es">Resumen en texto</span><span lang="en">Text summary</span></h3>
     <div class="grid g3">
       <div class="card">
         <span class="chip t"><span lang="es">una sola vez · 1 min</span><span lang="en">once · 1 min</span></span>
@@ -307,6 +399,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;a
         <ol class="steps">
           <li><span lang="es">Entra al sitio que quieres usar.</span><span lang="en">Open the site you want.</span></li>
           <li><span lang="es">Escribe <code>eruda</code> en la barra y elige la sugerencia con <strong>estrella</strong>, no la búsqueda de Google.</span><span lang="en">Type <code>eruda</code> in the address bar and pick the suggestion with the <strong>star</strong>, not the Google search.</span></li>
+          <li><span lang="es">Toca la <strong>rueda de configuración ⚙</strong> que aparece abajo a la derecha.</span><span lang="en">Tap the <strong>settings gear ⚙</strong> that appears at the bottom right.</span></li>
           <li><span lang="es">Abre la pestaña <strong>Network</strong>.</span><span lang="en">Open the <strong>Network</strong> tab.</span></li>
           <li><span lang="es">Navega: abre un manga, un capítulo, haz una búsqueda… lo que quieras que haga tu API.</span><span lang="en">Browse: open a series, a chapter, run a search… whatever you want your API to do.</span></li>
         </ol>
@@ -680,6 +773,18 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000</pre><button class="copy" data-c
       b.appendChild(d);setTimeout(function(){d.remove()},650);
     });
   });
+
+
+  // visual steps carousel
+  var vs=document.getElementById('vs');
+  if(vs){
+    var cardsEl=vs.querySelectorAll('.vs-card'),dots=document.getElementById('vs-dots');
+    cardsEl.forEach(function(){dots.appendChild(document.createElement('i'))});
+    function step(){return cardsEl[0].offsetWidth+16}
+    function upd(){var i=Math.round(vs.scrollLeft/step());[].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)})}
+    vs.addEventListener('scroll',upd,{passive:true});upd();
+    document.querySelectorAll('[data-vs]').forEach(function(b){b.addEventListener('click',function(){vs.scrollBy({left:step()*(+b.dataset.vs),behavior:'smooth'})})});
+  }
 
   // reveal + fab + active nav
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
