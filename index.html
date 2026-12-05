@@ -219,6 +219,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;a
     <nav class="nav" aria-label="Secciones">
       <a href="#capture"><span lang="es">Capturar</span><span lang="en">Capture</span></a>
       <a href="#steps"><span lang="es">4 pasos</span><span lang="en">4 steps</span></a>
+      <a href="#notes"><span lang="es">Tener en cuenta</span><span lang="en">Keep in mind</span></a>
       <a href="#server"><span lang="es">Servidor</span><span lang="en">Server</span></a>
       <a href="#help"><span lang="es">Ayuda</span><span lang="en">Help</span></a>
       <a href="#credits"><span lang="es">Créditos</span><span lang="en">Credits</span></a>
@@ -394,6 +395,42 @@ footer .row{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;a
     <div class="card"><span class="n">04</span><h3><span lang="es">Descargar</span><span lang="en">Download</span></h3><p><span lang="es">Copiar, descargar o ZIP con cliente, README, OpenAPI y project.json.</span><span lang="en">Copy, download, or a ZIP with client, README, OpenAPI and project.json.</span></p></div>
   </div>
   <div class="note"><svg><use href="#i-info"/></svg><p><span lang="es">Si las credenciales caducan, recaptura y regenera. La web recuerda tus proyectos en el dispositivo (pantalla <strong>Guardados</strong>) y puedes exportarlos como JSON.</span><span lang="en">If credentials expire, recapture and regenerate. The app keeps your projects on-device (<strong>Saved</strong> screen) and can export them as JSON.</span></p></div>
+</section>
+
+<!-- ================= KEEP IN MIND ================= -->
+<section id="notes" class="wrap reveal">
+  <p class="eyebrow"><span lang="es">antes de usarlo en serio</span><span lang="en">before you rely on it</span></p>
+  <h2><span lang="es">Tener en cuenta</span><span lang="en">Keep in mind</span></h2>
+  <div class="grid g2">
+    <div class="card hl">
+      <div class="icon"><svg><use href="#i-check"/></svg></div>
+      <h3><span lang="es">¿Sirve para producción?</span><span lang="en">Is it production-ready?</span></h3>
+      <p><span lang="es"><strong>Sí para lecturas, pero con condiciones.</strong> Que tu creación funcione prueba que la API existe. No prueba que este código funcione contra el sitio real desde el inicio.</span><span lang="en"><strong>Yes for reads, with conditions.</strong> Your app working proves the API exists. It doesn't prove this code works against the real site from day one.</span></p>
+      <ul class="clean" style="margin-top:14px">
+        <li><span lang="es"><strong>El validador es estricto.</strong> Si la API cambia, lanzará <code>ApiValidationError</code>, y tu app tiene que decidir qué hacer.</span><span lang="en"><strong>The validator is strict.</strong> If the API changes it throws <code>ApiValidationError</code>, and your app has to decide what to do.</span></li>
+        <li><span lang="es">Es una <strong>API no documentada</strong> y puede cambiar sin aviso.</span><span lang="en">It's an <strong>undocumented API</strong> and can change without notice.</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icon a"><svg><use href="#i-cloud"/></svg></div>
+      <h3><span lang="es">Cloudflare y cookies</span><span lang="en">Cloudflare and cookies</span></h3>
+      <p><span lang="es">Este cliente <strong>no hace ninguna de las dos cosas</strong>: es <code>fetch</code> plano. Si el sitio exige desafíos, dará <code>ApiError</code>. Tu creación lo resuelve en su capa de red y la conecta con <code>createApiClient({ baseUrl, fetchImpl })</code>.</span><span lang="en">This client <strong>does neither</strong>: it's plain <code>fetch</code>. If the site demands challenges you'll get <code>ApiError</code>. Your app solves that in its own network layer and plugs it in with <code>createApiClient({ baseUrl, fetchImpl })</code>.</span></p>
+      <div class="note warn" style="margin-bottom:0"><svg><use href="#i-warn"/></svg><p><span lang="es">En tu creación usa <strong>instancias</strong>, no las funciones globales.</span><span lang="en">In your app, use <strong>instances</strong>, not the global functions.</span></p></div>
+    </div>
+  </div>
+  <div class="code"><pre id="c-inst"><span class="c">// ✗ global functions: plain fetch, no cookies, no challenge handling</span>
+<span class="c">// ✓ an instance wired to your app's network layer</span>
+const api = createApiClient({
+  baseUrl: "https://example.com",
+  fetchImpl: myFetch,   <span class="c">// your fetch: WebView cookies, Cloudflare, User-Agent…</span>
+});
+
+try {
+  const data = await api.getSeries(id);
+} catch (e) {
+  if (e instanceof ApiValidationError) { <span class="c">/* the API changed: recapture & regenerate */</span> }
+  else if (e instanceof ApiError)      { <span class="c">/* challenge, block, or HTTP error */</span> }
+}</pre><button class="copy" data-copy="c-inst" aria-label="Copy"><svg><use href="#i-copy"/></svg></button></div>
 </section>
 
 <!-- ================= SERVER ================= -->
